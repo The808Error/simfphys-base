@@ -423,26 +423,26 @@ function ENT:ManageSounds( Active, fThrottle, LimitRPM )
 
 			local IdlePitch = selfTable.Idle_PitchMul
 			selfTable.Idle:ChangeVolume( math.Clamp( math.min((selfTable.SmoothRPM / IdleRPM) * 3,1.5 + selfTable.FadeThrottle * 0.5) * 0.7 - selfTable.SmoothRPM / 2000,0,1))
-			selfTable.Idle:ChangePitch( math.Clamp( Pitch * 3 * IdlePitch,0,255) )
+			selfTable.Idle:ChangePitch( math.Clamp( Pitch * 3 * IdlePitch,1,255) )
 
 			local LowPitch = selfTable.Mid_PitchMul
 			local LowVolume = selfTable.Mid_VolumeMul
 			local LowFadeOutRPM = LimitRPM * (selfTable.Mid_FadeOutRPMpercent / 100)
 			local LowFadeOutRate = LimitRPM * selfTable.Mid_FadeOutRate
 			selfTable.LowRPM:ChangeVolume( math.Clamp( (Volume - math.Clamp((selfTable.SmoothRPM - LowFadeOutRPM) / LowFadeOutRate,0,1)) * LowVolume,0,1))
-			selfTable.LowRPM:ChangePitch( math.Clamp(Pitch * LowPitch,0,255) )
+			selfTable.LowRPM:ChangePitch( math.Clamp(Pitch * LowPitch,1,255) )
 
 			local HighPitch = selfTable.High_PitchMul
 			local HighVolume = selfTable.High_VolumeMul
 			local HighFadeInRPM = LimitRPM * (selfTable.High_FadeInRPMpercent / 100)
 			local HighFadeInRate = LimitRPM * selfTable.High_FadeInRate
 			selfTable.HighRPM:ChangeVolume( math.Clamp( math.Clamp((selfTable.SmoothRPM - HighFadeInRPM) / HighFadeInRate,0,Volume) * HighVolume,0,1))
-			selfTable.HighRPM:ChangePitch( math.Clamp(Pitch * HighPitch,0,255) )
+			selfTable.HighRPM:ChangePitch( math.Clamp(Pitch * HighPitch,1,255) )
 
 			local ThrottlePitch = selfTable.Throttle_PitchMul
 			local ThrottleVolume = selfTable.Throttle_VolumeMul
 			selfTable.Valves:ChangeVolume( math.Clamp((selfTable.SmoothRPM - 2000) / 2000,0,Volume) * (0.2 + 0.15 * selfTable.FadeThrottle) * ThrottleVolume)
-			selfTable.Valves:ChangePitch( math.Clamp(Pitch * ThrottlePitch,0,255) )
+			selfTable.Valves:ChangePitch( math.Clamp(Pitch * ThrottlePitch,1,255) )
 		end
 	end
 end
