@@ -252,7 +252,7 @@ function ENT:OnTakeDamage( dmginfo )
 			net.WriteEntity( self )
 			net.WriteVector( self:WorldToLocal( DamagePos ) )
 			net.WriteBool( false )
-		net.Broadcast()
+		net.SendPVS( self:GetPos() )
 
 		self:ApplyDamage( Damage, Type )
 	end
