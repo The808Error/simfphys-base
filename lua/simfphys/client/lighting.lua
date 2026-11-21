@@ -892,7 +892,7 @@ hook.Add( "PostDrawTranslucentRenderables", "simfphys_draw_sprites", function( _
     end
 end )
 
-local glassimpact = Sound( "Glass.BulletImpact" )
+local glassimpact = "Glass.BulletImpact"
 local function spriteDamage( length )
     if not simfphys.DamageEnabled then return end
 

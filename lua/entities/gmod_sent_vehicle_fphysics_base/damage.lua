@@ -258,14 +258,14 @@ function ENT:OnTakeDamage( dmginfo )
 	end
 end
 
-local function Spark( pos , normal , snd )
+local function Spark( pos, normal, snd )
 	local effectdata = EffectData()
 	effectdata:SetOrigin( pos - normal )
 	effectdata:SetNormal( -normal )
 	util.Effect( "stunstickimpact", effectdata, true, true )
 
 	if snd then
-		sound.Play( Sound( snd ), pos, 75)
+		sound.Play( snd, pos, 75 )
 	end
 end
 

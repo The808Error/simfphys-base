@@ -247,7 +247,7 @@ function SWEP:Think()
 					util.Effect( "StriderBlood", effectdata )
 				end
 
-				sound.Play( Sound( "ambient/water/water_spray"..math.random(1,3)..".wav" ), Pos, 55)
+				sound.Play( "ambient/water/water_spray" .. math.random( 3 ) .. ".wav", Pos, 55 )
 			end
 		end
 
@@ -318,7 +318,7 @@ function SWEP:PrimaryAttack()
 						timer.Simple(0.2, function()
 							if not IsValid( self ) or not IsValid( Owner ) then return end
 							if self:GetFuelType() == FUELTYPE_ELECTRIC then
-								sound.Play( Sound( "items/battery_pickup.wav" ), Trace.HitPos, 50)
+								sound.Play( "items/battery_pickup.wav", Trace.HitPos, 50)
 
 								local effectdata = EffectData()
 									effectdata:SetOrigin( Trace.HitPos )
@@ -329,7 +329,7 @@ function SWEP:PrimaryAttack()
 
 								Owner.usedFuel = Owner.usedFuel + self.RefilAmount
 							else
-								sound.Play( Sound( "vehicles/jetski/jetski_no_gas_start.wav" ), Trace.HitPos, 65)
+								sound.Play( "vehicles/jetski/jetski_no_gas_start.wav", Trace.HitPos, 65)
 							end
 						end)
 					end)

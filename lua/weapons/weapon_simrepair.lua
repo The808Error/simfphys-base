@@ -100,7 +100,7 @@ function SWEP:PrimaryAttack()
 			else
 				self:SetNextPrimaryFire( CurTime() + 0.5 )
 
-				sound.Play( Sound( "hl1/fvox/beep.wav" ), self:GetPos(), 75 )
+				sound.Play( "hl1/fvox/beep.wav", self:GetPos(), 75 )
 
 				net.Start( "simfphys_lightsfixall" )
 					net.WriteEntity( ent )
