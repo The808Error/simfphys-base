@@ -507,7 +507,7 @@ function ENT:SimulateTurbo( LimitRPM )
 	self.SmoothTurbo = self.SmoothTurbo + mathClamp( mathMin( self.EngineRPM / LimitRPM, 1 ) * 600 * ( 0.75 + 0.25 * Throttle ) - self.SmoothTurbo, -15, 15 )
 
 	local Volume = mathClamp( ( ( self.SmoothTurbo - 300 ) / 150 ), 0, 1 ) * 0.5
-	local Pitch = mathClamp( self.SmoothTurbo / 7, 0, 255 )
+	local Pitch = mathClamp( self.SmoothTurbo / 7, 1, 255 )
 
 	local boost = mathClamp( -0.25 + ( self.SmoothTurbo / 500 ) ^ 5, 0, 1 )
 
@@ -527,7 +527,7 @@ function ENT:SimulateBlower(LimitRPM)
 	local Volume1 = mathClamp( self.SmoothBlower / 400 * (1 - 0.4 * Throttle) ,0, 1)
 	local Volume2 = mathClamp( self.SmoothBlower / 400 * (0.10 + 0.4 * Throttle) ,0, 1)
 
-	local Pitch1 = 50 + mathClamp( self.SmoothBlower / 4.5 , 0 , 205)
+	local Pitch1 = 50 + mathClamp( self.SmoothBlower / 4.5, 1, 205)
 	local Pitch2 = Pitch1 * 1.2
 
 	local boost = mathClamp( (self.SmoothBlower / 600) ^ 4 ,0,1)

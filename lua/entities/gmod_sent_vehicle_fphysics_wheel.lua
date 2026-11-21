@@ -222,7 +222,7 @@ if SERVER then
 			if PlaySound ~= self.OldPlaySound then
 				self.OldPlaySound = PlaySound
 				if PlaySound then
-					self.RollSound_Broken:PlayEx(0,0)
+					self.RollSound_Broken:PlayEx(0,1)
 				else
 					self.RollSound_Broken:Stop()
 				end
@@ -230,7 +230,7 @@ if SERVER then
 
 
 			self.RollSound_Broken:ChangeVolume( Volume )
-			self.RollSound_Broken:ChangePitch(100 + math.Clamp((ForwardSpeed - 100) / 250 + (SkidSound * Speed / 800) + GripLoss * 22,0,155))
+			self.RollSound_Broken:ChangePitch(100 + math.Clamp((ForwardSpeed - 100) / 250 + (SkidSound * Speed / 800) + GripLoss * 22,1,155))
 		end
 	end
 
@@ -267,7 +267,7 @@ if SERVER then
 						selfTbl.WheelDust:Fire( "Start" )
 					end
 					selfTbl.RollSound_Grass = CreateSound(self, selfTbl.snd_roll_grass)
-					selfTbl.RollSound_Grass:PlayEx(0,0)
+					selfTbl.RollSound_Grass:PlayEx(0,1)
 					selfTbl.RollSound_Dirt:Stop()
 					selfTbl.RollSound:Stop()
 				elseif Material == "dirt" or Material == "sand" then
@@ -275,14 +275,14 @@ if SERVER then
 						selfTbl.WheelDust:Fire( "Start" )
 					end
 					selfTbl.RollSound_Dirt = CreateSound(self, selfTbl.snd_roll_dirt)
-					selfTbl.RollSound_Dirt:PlayEx(0,0)
+					selfTbl.RollSound_Dirt:PlayEx(0,1)
 					selfTbl.RollSound_Grass:Stop()
 					selfTbl.RollSound:Stop()
 				else
 					selfTbl.RollSound_Grass:Stop()
 					selfTbl.RollSound_Dirt:Stop()
 					selfTbl.RollSound = CreateSound(self, selfTbl.snd_roll)
-					selfTbl.RollSound:PlayEx(0,0)
+					selfTbl.RollSound:PlayEx(0,1)
 				end
 			else
 				if IsValid( selfTbl.WheelDust )then
@@ -301,7 +301,7 @@ if SERVER then
 						selfTbl.WheelDust:Fire( "Start" )
 					end
 					selfTbl.RollSound_Grass = CreateSound(self, selfTbl.snd_roll_grass)
-					selfTbl.RollSound_Grass:PlayEx(0,0)
+					selfTbl.RollSound_Grass:PlayEx(0,1)
 					selfTbl.RollSound_Dirt:Stop()
 					selfTbl.RollSound:Stop()
 
@@ -311,7 +311,7 @@ if SERVER then
 					end
 					selfTbl.RollSound_Grass:Stop()
 					selfTbl.RollSound_Dirt = CreateSound(self, selfTbl.snd_roll_dirt)
-					selfTbl.RollSound_Dirt:PlayEx(0,0)
+					selfTbl.RollSound_Dirt:PlayEx(0,1)
 					selfTbl.RollSound:Stop()
 				else
 					if IsValid(selfTbl.WheelDust) then
@@ -320,20 +320,20 @@ if SERVER then
 					selfTbl.RollSound_Grass:Stop()
 					selfTbl.RollSound_Dirt:Stop()
 					selfTbl.RollSound = CreateSound(self, selfTbl.snd_roll)
-					selfTbl.RollSound:PlayEx(0,0)
+					selfTbl.RollSound:PlayEx(0,1)
 				end
 				selfTbl.OldMaterial = Material
 			end
 
 			if Material == "grass" then
 				selfTbl.RollSound_Grass:ChangeVolume(math.Clamp((ForwardSpeed - 100) / 1600,0,1), 0)
-				selfTbl.RollSound_Grass:ChangePitch(80 + math.Clamp((ForwardSpeed - 100) / 250,0,255), 0)
+				selfTbl.RollSound_Grass:ChangePitch(80 + math.Clamp((ForwardSpeed - 100) / 250,1,255), 0)
 			elseif Material == "dirt" or Material == "sand" then
 				selfTbl.RollSound_Dirt:ChangeVolume(math.Clamp((ForwardSpeed - 100) / 1600,0,1), 0)
-				selfTbl.RollSound_Dirt:ChangePitch(80 + math.Clamp((ForwardSpeed - 100) / 250,0,255), 0)
+				selfTbl.RollSound_Dirt:ChangePitch(80 + math.Clamp((ForwardSpeed - 100) / 250,1,255), 0)
 			else
 				selfTbl.RollSound:ChangeVolume(math.Clamp((ForwardSpeed - 100) / 1500,0,1), 0)
-				selfTbl.RollSound:ChangePitch(100 + math.Clamp((ForwardSpeed - 400) / 200,0,255), 0)
+				selfTbl.RollSound:ChangePitch(100 + math.Clamp((ForwardSpeed - 400) / 200,1,255), 0)
 			end
 		end
 
@@ -344,12 +344,12 @@ if SERVER then
 				if Material == "grass" or Material == "snow" then
 					selfTbl.Skid:Stop()
 					selfTbl.Skid_Grass = CreateSound(self, selfTbl.snd_skid_grass)
-					selfTbl.Skid_Grass:PlayEx(0,0)
+					selfTbl.Skid_Grass:PlayEx(0,1)
 					selfTbl.Skid_Dirt:Stop()
 				elseif Material == "dirt" or Material == "sand" then
 					selfTbl.Skid_Grass:Stop()
 					selfTbl.Skid_Dirt = CreateSound(self, selfTbl.snd_skid_dirt)
-					selfTbl.Skid_Dirt:PlayEx(0,0)
+					selfTbl.Skid_Dirt:PlayEx(0,1)
 					selfTbl.Skid:Stop()
 				elseif Material == "ice" then
 					selfTbl.Skid_Grass:Stop()
@@ -357,7 +357,7 @@ if SERVER then
 					selfTbl.Skid:Stop()
 				else
 					selfTbl.Skid = CreateSound(self, selfTbl.snd_skid)
-					selfTbl.Skid:PlayEx(0,0)
+					selfTbl.Skid:PlayEx(0,1)
 					selfTbl.Skid_Grass:Stop()
 					selfTbl.Skid_Dirt:Stop()
 				end
@@ -373,21 +373,21 @@ if SERVER then
 				if Material == "grass" or Material == "snow" then
 					selfTbl.Skid:Stop()
 					selfTbl.Skid_Grass = CreateSound(self, selfTbl.snd_skid_grass)
-					selfTbl.Skid_Grass:PlayEx(0,0)
+					selfTbl.Skid_Grass:PlayEx(0,1)
 					selfTbl.Skid_Dirt:Stop()
 
 				elseif Material == "dirt" or Material == "sand" then
 					selfTbl.Skid:Stop()
 					selfTbl.Skid_Grass:Stop()
 					selfTbl.Skid_Dirt = CreateSound(self, selfTbl.snd_skid_dirt)
-					selfTbl.Skid_Dirt:PlayEx(0,0)
+					selfTbl.Skid_Dirt:PlayEx(0,1)
 				elseif Material == "ice" then
 					selfTbl.Skid_Grass:Stop()
 					selfTbl.Skid_Dirt:Stop()
 					selfTbl.Skid:Stop()
 				else
 					selfTbl.Skid = CreateSound(self, selfTbl.snd_skid)
-					selfTbl.Skid:PlayEx(0,0)
+					selfTbl.Skid:PlayEx(0,1)
 					selfTbl.Skid_Grass:Stop()
 					selfTbl.Skid_Dirt:Stop()
 				end

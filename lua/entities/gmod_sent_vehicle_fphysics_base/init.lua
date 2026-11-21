@@ -359,15 +359,15 @@ function ENT:OnActiveChanged( name, old, new )
 
 		if TurboCharged then
 			self.Turbo = CreateSound( self, self.snd_spool or "simulated_vehicles/turbo_spin.wav" )
-			self.Turbo:PlayEx( 0, 0 )
+			self.Turbo:PlayEx( 0, 1 )
 		end
 
 		if SuperCharged then
 			self.Blower = CreateSound( self, self.snd_bloweroff or "simulated_vehicles/blower_spin.wav" )
 			self.BlowerWhine = CreateSound( self, self.snd_bloweron or "simulated_vehicles/blower_gearwhine.wav" )
 
-			self.Blower:PlayEx( 0, 0 )
-			self.BlowerWhine:PlayEx( 0, 0 )
+			self.Blower:PlayEx( 0, 1 )
+			self.BlowerWhine:PlayEx( 0, 1 )
 		end
 	else
 		self:StopEngine()
@@ -1289,7 +1289,7 @@ function ENT:OnTurboCharged( name, old, new )
 	if new and Active then
 		self.Turbo:Stop()
 		self.Turbo = CreateSound( self, self.snd_spool or "simulated_vehicles/turbo_spin.wav" )
-		self.Turbo:PlayEx( 0, 0 )
+		self.Turbo:PlayEx( 0, 1 )
 	elseif not new and self.Turbo then
 		self.Turbo:Stop()
 	end
@@ -1306,8 +1306,8 @@ function ENT:OnSuperCharged( name, old, new )
 		self.Blower = CreateSound( self, self.snd_bloweroff or "simulated_vehicles/blower_spin.wav" )
 		self.BlowerWhine = CreateSound( self, self.snd_bloweron or "simulated_vehicles/blower_gearwhine.wav" )
 
-		self.Blower:PlayEx( 0, 0 )
-		self.BlowerWhine:PlayEx( 0, 0 )
+		self.Blower:PlayEx( 0, 1 )
+		self.BlowerWhine:PlayEx( 0, 1 )
 	elseif not new then
 		if self.Blower then
 			self.Blower:Stop()
