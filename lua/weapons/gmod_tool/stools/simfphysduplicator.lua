@@ -126,7 +126,7 @@ if CLIENT then
 	function TOOL.BuildCPanel( panel )
 		local WIDTH = 280
 
-		if not file.Exists( "saved_vehicles", "DATA" ) then
+		if not file.IsDir( "saved_vehicles", "DATA" ) then
 			file.CreateDir( "saved_vehicles" )
 		end
 

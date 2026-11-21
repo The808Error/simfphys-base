@@ -276,7 +276,7 @@ if SERVER then
 			if not gamemode.Call( "PlayerSpawnVehicle", Player, Model, VName, VTable ) then return end
 		end
 
-		if not file.Exists( Model, "GAME" ) then
+		if not util.IsValidModel( Model ) then
 			Player:PrintMessage( HUD_PRINTTALK, "ERROR: \""..Model.."\" does not exist! (Class: "..VName..")")
 			return
 		end

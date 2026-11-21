@@ -515,7 +515,7 @@ function ENT:SetupVehicle()
 
 	if self.CustomWheels then
 		if self.CustomWheelModel then
-			if not file.Exists( self.CustomWheelModel, "GAME" ) then
+			if not util.IsValidModel( self.CustomWheelModel ) then
 				if IsValid( owner ) then
 					owner:PrintMessage( HUD_PRINTTALK, "ERROR: \"" .. self.CustomWheelModel .. "\" does not exist! Removing vehicle. (Class: "..self:GetSpawn_List()..")")
 				end

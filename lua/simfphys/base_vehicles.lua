@@ -287,9 +287,7 @@ local V = {
 		Gears = {-0.15,0,0.15,0.25,0.35,0.45}
 	}
 }
-if (file.Exists( "models/vehicle.mdl", "GAME" )) then
-	list.Set( "simfphys_vehicles", "sim_fphys_jalopy", V )
-end
+list.Set( "simfphys_vehicles", "sim_fphys_jalopy", V )
 
 
 local V = {

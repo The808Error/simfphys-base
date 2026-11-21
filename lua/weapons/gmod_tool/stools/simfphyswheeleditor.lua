@@ -378,24 +378,25 @@ local LW_Wheels = {
     "models/lonewolfie/wheels/wheel_welddrag_big.mdl"
 }
 
+local IsValidModel = util.IsValidModel
 for i = 1, #LW_Wheels do
-    if file.Exists( LW_Wheels[i], "GAME" ) then
+    if IsValidModel( LW_Wheels[i] ) then
         list.Set( "simfphys_Wheels", LW_Wheels[i], { Angle = Angle( 0, 90, 0 ) } )
     end
 end
 
-timer.Simple( 0.1, function()
-    local v_list = list.Get( "simfphys_vehicles" )
-    for listname, _ in pairs( v_list ) do
-        if v_list[listname].Members.CustomWheels then
-            local FrontWheel = v_list[listname].Members.CustomWheelModel
-            local RearWheel = v_list[listname].Members.CustomWheelModel_R
-            if FrontWheel and file.Exists( FrontWheel, "GAME" ) then
-                list.Set( "simfphys_Wheels", FrontWheel, {} )
-            end
-            if RearWheel and file.Exists( RearWheel, "GAME" ) then
-                list.Set( "simfphys_Wheels", RearWheel, {} )
-            end
+local vehicles = list.Get( "simfphys_vehicles" )
+
+for listname in pairs( vehicles ) do
+    if vehicles[listname].Members.CustomWheels then
+        local FrontWheel = vehicles[listname].Members.CustomWheelModel
+        local RearWheel = vehicles[listname].Members.CustomWheelModel_R
+        if FrontWheel and IsValidModel( FrontWheel ) then
+            list.Set( "simfphys_Wheels", FrontWheel, {} )
+        end
+
+        if RearWheel and IsValidModel( RearWheel ) then
+            list.Set( "simfphys_Wheels", RearWheel, {} )
         end
     end
-end )
+end

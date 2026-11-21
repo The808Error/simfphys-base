@@ -702,7 +702,7 @@ local V = {
 		Gears = {-0.12,0,0.12,0.21,0.32,0.42}
 	}
 }
-if (file.Exists( "models/vehicles/cars/69charger.mdl", "GAME" )) then
+if util.IsValidModel( "models/vehicles/cars/69charger.mdl", "GAME" ) then
 	list.Set( "simfphys_vehicles", "sim_fphys_charger", V )
 end
 
@@ -844,7 +844,7 @@ local V = {
 		Gears = {-0.12,0,0.12,0.21,0.32,0.40,0.48}
 	}
 }
-if (file.Exists( "models/vehicles/madmax/interceptordrive.mdl", "GAME" )) then
+if util.IsValidModel( "models/vehicles/madmax/interceptordrive.mdl" ) then
 	list.Set( "simfphys_vehicles", "sim_fphys_interceptor", V )
 end
 
@@ -968,7 +968,7 @@ local V = {
 		Gears = {-0.12,0,0.12,0.21,0.32,0.42,0.5}
 	}
 }
-if file.Exists( "models/red_hd_brera/red_hd_brera.mdl", "GAME" ) then
+if util.IsValidModel( "models/red_hd_brera/red_hd_brera.mdl" ) then
 	list.Set( "simfphys_vehicles", "sim_fphys_alfons", V )
 end
 
