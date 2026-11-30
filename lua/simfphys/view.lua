@@ -39,8 +39,6 @@ hook.Add( "CalcVehicleView", "simfphysViewOverride", function( Vehicle, ply, vie
 		return
 	end
 
-	ply.simfphys_smooth_out = 0
-
 	if not Vehicle:GetThirdPersonMode() then
 		local viewoverride = GetViewOverride( vehicleBase )
 
