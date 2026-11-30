@@ -8,10 +8,6 @@ if CLIENT then
 end
 
 local function GetViewOverride( ent )
-	if not IsValid( ent ) then
-		return Vector( 0, 0, 0 )
-	end
-
 	if not ent.customview then
 		local vehiclelist = list.Get( "simfphys_vehicles" )[ent:GetSpawn_List()]
 
