@@ -87,14 +87,13 @@ end )
 
 
 hook.Add( "StartCommand", "simfphys_lockview", function( ply, cmd )
+	if ply:GetInfoNum( "cl_simfphys_mousesteer", 0 ) == 0 then return end
 	if not ply:IsDrivingSimfphys() then return end
 
 	local vehicle = ply:GetVehicle()
 
 	if not IsValid( vehicle ) then return end
 	if not IsValid( ply:GetSimfphys() ) then return end
-
-	if ply:GetInfoNum( "cl_simfphys_mousesteer", 0 ) == 0 then return end
 
 	local ang = cmd:GetViewAngles()
 
