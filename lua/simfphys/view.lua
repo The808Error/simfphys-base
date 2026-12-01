@@ -22,12 +22,15 @@ local function GetViewOverride( ent )
 end
 
 local WALL_OFFSET = 4
-local WALL_OFFSET_VEC = Vector( WALL_OFFSET )
-
+local viewTrace = {}
+local ray = {
+	mask = 16395, -- MASK_SOLID_BRUSHONLY
+	output = viewTrace
+}
 
 hook.Add( "CalcVehicleView", "simfphysViewOverride", function( Vehicle, ply, view )
-	local vehicleBase = ply:GetSimfphys()
-	if not IsValid( vehicleBase ) then return end
+	local vehicleBase, valid = ply:GetSimfphys()
+	if not valid then return end
 
 	local IsDriverSeat = ply:IsDrivingSimfphys()
 
@@ -47,33 +50,21 @@ hook.Add( "CalcVehicleView", "simfphysViewOverride", function( Vehicle, ply, vie
 		return view
 	end
 
-	local mn, mx = vehicleBase:GetRenderBounds()
-	local radius = ( mn - mx ):Length()
-	local radius = radius + radius * Vehicle:GetCameraDistance()
+	local min, max = vehicleBase:GetRenderBounds()
+	min:Sub( max )
 
-	local tr = util.TraceHull( {
-		start = view.origin,
-		endpos = view.origin + view.angles:Forward() * -radius,
-		filter = function( ent )
-			local class = ent:GetClass()
+	local radius = min:Length()
+	radius = radius + radius * Vehicle:GetCameraDistance()
 
-			return
-				not class:StartWith( "prop_physics" ) and
-				not class:StartWith( "prop_dynamic" ) and
-				not class:StartWith( "prop_ragdoll" ) and
-				not ent:IsVehicle() and
-				not class:StartWith( "gmod_" ) and
-				not class:StartWith( "player" )
-		end,
-		mins = -WALL_OFFSET_VEC,
-		maxs = WALL_OFFSET_VEC,
-	} )
+	ray.start = view.origin
+	ray.endpos = view.origin + view.angles:Forward() * -radius
+	util.TraceLine( ray )
 
-	view.origin = tr.HitPos
+	view.origin = viewTrace.HitPos
 	view.drawviewer = true
 
-	if tr.Hit and not tr.StartSolid then
-		view.origin = view.origin + tr.HitNormal * WALL_OFFSET
+	if viewTrace.Hit and not viewTrace.StartSolid then
+		view.origin = view.origin + viewTrace.HitNormal * WALL_OFFSET
 	end
 
 	return view
@@ -86,7 +77,6 @@ hook.Add( "StartCommand", "simfphys_lockview", function( ply, cmd )
 
 	local vehicle = ply:GetVehicle()
 
-	if not IsValid( vehicle ) then return end
 	if not IsValid( ply:GetSimfphys() ) then return end
 
 	local ang = cmd:GetViewAngles()
