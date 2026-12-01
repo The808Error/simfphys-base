@@ -22,7 +22,7 @@ hook.Add( "CalcMainActivity", "simfphysSeatActivityOverride", function(ply)
 	end
 
 	ply.CalcIdeal = ACT_HL2MP_SIT
-	ply.CalcSeqOverride = isfunction( veh.GetSeatAnimation ) and veh:GetSeatAnimation( ply ) or -1
+	ply.CalcSeqOverride = veh.GetSeatAnimation and veh:GetSeatAnimation( ply ) or -1
 
 	if not ply_IsDrivingSimfphys( ply ) and ply:GetAllowWeaponsInVehicle() and IsValid( ply:GetActiveWeapon() ) then
 
