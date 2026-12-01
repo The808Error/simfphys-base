@@ -253,21 +253,6 @@ if SERVER then
 		return data
 	end
 
-	function simfphys.SpawnVehicleSimple( spawnname, pos, ang )
-
-		if not isstring( spawnname ) then print("invalid spawnname") return NULL end
-		if not isvector( pos ) then print("invalid spawn position") return NULL end
-		if not isangle( ang ) then print("invalid spawn angle") return NULL end
-
-		local vehicle = list.Get( "simfphys_vehicles" )[ spawnname ]
-
-		if not vehicle then print("vehicle \""..spawnname.."\" does not exist!") return NULL end
-
-		local Ent = simfphys.SpawnVehicle( nil, pos, ang, vehicle.Model, vehicle.Class, spawnname, vehicle, true )
-
-		return Ent
-	end
-
 	function simfphys.SpawnVehicle( Player, Pos, Ang, Model, Class, VName, VTable, bNoOwner )
 		if not IsValid( Player ) then return end
 		if not Player:CheckLimit( "simfphys" )  then return end
@@ -421,23 +406,9 @@ if SERVER then
 			end
 		end
 	end
-
-	-- hook.Add( "CanProperty", "!!!!simfphysEditPropertiesDisabler", function( ply, property, ent )
-	-- 	if not IsValid( ent ) or ent:GetClass() ~= "gmod_sent_vehicle_fphysics_base" then return end
-
-	-- 	if not ply:IsAdmin() and property == "editentity" then
-	-- 		if (GetConVar("sv_simfphys_devmode"):GetInt() or 1) < 1 then return false end
-	-- 	end
-	-- end )
 end
 
 if CLIENT then
-	-- hook.Add( "CanProperty", "!!!!simfphysEditPropertiesDisabler", function( ply, property, ent )
-	-- 	if not IsValid( ent ) or ent:GetClass() ~= "gmod_sent_vehicle_fphysics_base" then return end
-
-	-- 	if not ply:IsAdmin() and property == "editentity" then return false end
-	-- end )
-
 	net.Receive( "simfphys_plyrequestinfo", function( length )
 		local ent = net.ReadEntity()
 
