@@ -12,12 +12,14 @@ local function GetViewOverride( ent )
 	return ent.customview
 end
 
-local WALL_OFFSET = 4
+local VIEW_OFFSET = 4
 local viewTrace = {}
 local ray = {
 	mask = 16395, -- MASK_SOLID_BRUSHONLY
 	output = viewTrace
 }
+
+local lastHitNormal = Vector()
 
 hook.Add( "CalcVehicleView", "simfphysViewOverride", function( Vehicle, ply, view )
 	local vehicleBase, valid = ply:GetSimfphys()
@@ -51,12 +53,10 @@ hook.Add( "CalcVehicleView", "simfphysViewOverride", function( Vehicle, ply, vie
 	ray.endpos = view.origin + view.angles:Forward() * -radius
 	util.TraceLine( ray )
 
-	view.origin = viewTrace.HitPos
-	view.drawviewer = true
+	lastHitNormal = viewTrace.Hit and viewTrace.HitNormal or lastHitNormal
+	view.origin = viewTrace.HitPos + lastHitNormal * VIEW_OFFSET
 
-	if viewTrace.Hit and not viewTrace.StartSolid then
-		view.origin = view.origin + viewTrace.HitNormal * WALL_OFFSET
-	end
+	view.drawviewer = true
 
 	return view
 end )
