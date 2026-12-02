@@ -13,10 +13,10 @@ local function GetViewOverride( ent )
 end
 
 local VIEW_OFFSET = 4
-local viewTrace = {}
-local ray = {
+local traceResult = {}
+local traceData = {
 	mask = 16395, -- MASK_SOLID_BRUSHONLY
-	output = viewTrace
+	output = traceResult
 }
 
 local lastHitNormal = Vector()
@@ -49,12 +49,12 @@ hook.Add( "CalcVehicleView", "simfphysViewOverride", function( Vehicle, ply, vie
 	local radius = min:Length()
 	radius = radius + radius * Vehicle:GetCameraDistance()
 
-	ray.start = view.origin
-	ray.endpos = view.origin + view.angles:Forward() * -radius
-	util.TraceLine( ray )
+	traceData.start = view.origin
+	traceData.endpos = view.origin + view.angles:Forward() * -radius
+	util.TraceLine( traceData )
 
-	lastHitNormal = viewTrace.Hit and viewTrace.HitNormal or lastHitNormal
-	view.origin = viewTrace.HitPos + lastHitNormal * VIEW_OFFSET
+	lastHitNormal = traceResult.Hit and traceResult.HitNormal or lastHitNormal
+	view.origin = traceResult.HitPos + lastHitNormal * VIEW_OFFSET
 
 	view.drawviewer = true
 
