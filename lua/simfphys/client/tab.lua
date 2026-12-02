@@ -605,7 +605,7 @@ end
 
 hook.Add( "PopulateVehicles", "!!!add_simfphys_to_vehicles", function( pnlContent, ogtree, node )
 
-	local tree = ogtree:AddNode( "[simfphys]", "icon16/cog.png" )
+	local tree = ogtree:AddNode( "Simfphys", "icon16/simfphys.png" )
 
 	local Categorised = {}
 
@@ -625,6 +625,8 @@ hook.Add( "PopulateVehicles", "!!!add_simfphys_to_vehicles", function( pnlConten
 	--
 	-- Add a tree node for each category
 	--
+	local iconList = list.Get( "ContentCategoryIcons" )
+
 	for CategoryName, v in SortedPairs( Categorised ) do
 		local node
 
@@ -632,7 +634,7 @@ hook.Add( "PopulateVehicles", "!!!add_simfphys_to_vehicles", function( pnlConten
 			node = tree
 		else
 			-- Add a node to the tree
-			node = tree:AddNode( CategoryName, "icon16/bricks.png" )
+			node = tree:AddNode( CategoryName, iconList[CategoryName] or "icon16/simfphys_noicon.png" )
 		end
 
 		-- When we click on the node - populate it using this function
@@ -777,3 +779,7 @@ spawnmenu.AddContentType( "simfphys_vehicles", function( container, obj )
 	return icon
 
 end )
+
+list.Set( "ContentCategoryIcons", "Half Life 2 - Prewar", "icon16/simfphys_prewar.png" )
+list.Set( "ContentCategoryIcons", "Half Life 2 / Synergy", "icon16/simfphys_hl2.png" )
+list.Set( "ContentCategoryIcons", "Armed Vehicles", "icon16/simfphys_armed.png" )
